@@ -1,0 +1,126 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0d12"><title>لوّن — مولّد لوحات الألوان</title><meta name="description" content="ولّد لوحات ألوان متناسقة، اقفل اللي عجبك، وصدّرها CSS أو صورة."><style>@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{--bg:#0b0d12;--panel:#141821;--panel2:#1b2130;--line:#262d3d;--tx:#eef1f7;--mu:#8a93a8;--ac:#7c5cff;--ac2:#22d3ee;--r:16px;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:plaintext}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+header.top .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 24px -8px var(--ac)}
+header.top h1{font-size:22px;font-weight:900;letter-spacing:-.3px;line-height:1.2}
+header.top p{font-size:12.5px;color:var(--mu)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.grid{display:grid;gap:14px}
+.btn{border:1px solid var(--line);background:var(--panel2);padding:9px 14px;border-radius:12px;cursor:pointer;font-weight:600;font-size:14px;transition:.15s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{border-color:var(--ac);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#fff;box-shadow:0 8px 22px -10px var(--ac)}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:10px}
+label.f{display:block;font-size:12.5px;color:var(--mu);margin:10px 0 4px;font-weight:600}
+input[type=text],input[type=number],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px;outline:0;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+input[type=range]{direction:ltr;width:100%;accent-color:var(--ac);height:28px}
+input[type=color]{width:100%;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:3px;cursor:pointer}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;overflow-x:auto}
+.seg button{flex:1;border:0;background:0;padding:7px 10px;border-radius:9px;cursor:pointer;font-weight:600;font-size:13px;color:var(--mu);white-space:nowrap}
+.seg button.on{background:var(--panel2);color:var(--tx);box-shadow:0 1px 0 var(--line)}
+pre.code{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;overflow:auto;white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;max-height:220px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:#fff;color:#111;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 30px #0008}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.two{grid-template-columns:1fr}
+@media(min-width:860px){.two{grid-template-columns:380px 1fr}.wrap{padding-top:34px}}
+::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+.chip{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--mu);border:1px solid var(--line)}
+footer{margin-top:30px;text-align:center;color:var(--mu);font-size:12px}
+.two>*{min-width:0}
+
+.sw-wrap{display:grid;grid-template-columns:repeat(5,1fr);height:58vh;min-height:360px;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px #000}
+.sw{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:14px 4px;cursor:pointer;transition:flex .3s,background .35s;position:relative}
+.sw .hex{direction:ltr;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px;letter-spacing:.5px}
+.sw .nm{font-size:11px;opacity:.75;text-align:center}
+.sw .lk{width:38px;height:38px;border-radius:50%;border:0;background:#00000022;display:grid;place-items:center;font-size:17px;cursor:pointer;transition:.15s}
+.sw .lk:hover{transform:scale(1.12)}
+.sw.locked .lk{background:#ffffffcc;color:#000}
+.sw .cp{opacity:0;font-size:11px;transition:.15s}.sw:hover .cp{opacity:.8}
+@media(max-width:700px){.sw-wrap{grid-template-columns:1fr;height:auto;min-height:0}.sw{flex-direction:row;justify-content:space-between;padding:14px 18px;height:68px}.sw .nm{display:none}.sw .cp{display:none}}
+.bar{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;align-items:center}
+.hist{display:flex;gap:8px;overflow:auto;padding:4px 0}
+.hist button{flex:none;display:flex;height:34px;width:96px;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;padding:0;background:0}
+.hist button i{flex:1}
+kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 7px;font-size:12px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.prev{border-radius:14px;padding:16px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;border:1px solid #0002}
+</style></head><body><div class="wrap">
+<header class="top"><div class="logo">🎨</div><div><h1>لوّن</h1><p>مولّد لوحات ألوان متناسقة</p></div></header>
+<div class="bar">
+<div class="seg" id="mode"></div>
+<button class="btn pri" id="gen">توليد <kbd>Space</kbd></button>
+<button class="btn" id="undo">↶ رجوع</button>
+<button class="btn" id="share">🔗 لينك</button>
+</div>
+<div class="sw-wrap" id="sws"></div>
+<div class="grid two" style="margin-top:16px">
+<div class="card"><b>تصدير</b>
+<div class="seg" id="fmt" style="margin:10px 0"></div><pre class="code" id="out"></pre>
+<div class="row" style="margin-top:10px"><button class="btn sm" id="cpo">📋 نسخ</button><button class="btn sm" id="png">🖼️ صورة PNG</button></div></div>
+<div class="card"><b>معاينة على واجهة حقيقية</b><div class="ex" id="ex"></div>
+<p style="margin-top:14px;font-size:12.5px;color:var(--mu)">اضغط على أي لون لنسخه. اقفل 🔒 اللون اللي عاجبك وولّد الباقي حواليه. الأسماء تقريبية.</p>
+<b style="display:block;margin-top:14px">آخر لوحات</b><div class="hist" id="hist"></div></div></div>
+<footer>اضغط Space للتوليد · كل حاجة بتشتغل على جهازك</footer></div><div id="toast"></div>
+<script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let _tt;function toast(m){let t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('on'),1600)}
+async function copy(txt,msg='اتنسخ ✓'){try{await navigator.clipboard.writeText(txt)}catch(e){let a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast(msg)}
+function dl(name,blobOrUrl){let a=document.createElement('a');a.href=typeof blobOrUrl==='string'?blobOrUrl:URL.createObjectURL(blobOrUrl);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function hex2rgb(h){h=h.replace('#','');if(h.length==3)h=[...h].map(c=>c+c).join('');let n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]}
+function rgb2hex(r,g,b){return'#'+[r,g,b].map(v=>Math.round(clamp(v,0,255)).toString(16).padStart(2,'0')).join('')}
+function hsl2rgb(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;let k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[f(0)*255,f(8)*255,f(4)*255]}
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;let mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2,d=mx-mn;if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx==r?(g-b)/d+(g<b?6:0):mx==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s*100,l*100]}
+function lum(h){let c=hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function contrast(a,b){let x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function onColor(h){return contrast(h,'#000000')>contrast(h,'#ffffff')?'#000':'#fff'}
+
+const MODES={حر:null,'متجاور':1,'متكامل':2,'ثلاثي':3,'أحادي':4,'مربع':5};
+let mode='متجاور',fmt='CSS',pal=[],locks=[0,0,0,0,0],hist=[];
+const NAMES=[[0,'أحمر'],[15,'أحمر برتقالي'],[35,'برتقالي'],[50,'عنبري'],[65,'أصفر'],[85,'ليموني'],[110,'أخضر'],[150,'أخضر زمردي'],[175,'فيروزي'],[195,'سماوي'],[215,'أزرق'],[245,'نيلي'],[270,'بنفسجي'],[295,'أرجواني'],[325,'وردي'],[345,'قرمزي'],[360,'أحمر']];
+function name(h){let[hh,s,l]=rgb2hsl(...hex2rgb(h));if(s<8)return l<15?'أسود':l>90?'أبيض':'رمادي';let n=NAMES.reduce((a,b)=>Math.abs(b[0]-hh)<Math.abs(a[0]-hh)?b:a)[1];return(l<30?'غامق ':l>75?'فاتح ':'')+n}
+const R=(a,b)=>a+Math.random()*(b-a);
+function gen(){let base=R(0,360),s=R(45,85),l=R(42,62),hs;
+ let m=MODES[mode];
+ if(m===null)hs=[0,0,0,0,0].map(()=>R(0,360));
+ else if(m==1)hs=[-40,-20,0,20,40].map(d=>base+d);
+ else if(m==2)hs=[0,15,180,195,165].map(d=>base+d);
+ else if(m==3)hs=[0,120,240,60,180].map(d=>base+d);
+ else if(m==4)hs=[0,0,0,0,0].map(()=>base);
+ else hs=[0,90,180,270,45].map(d=>base+d);
+ let out=hs.map((h,i)=>{let ll=m==4?20+i*15+R(-3,3):clamp(l+R(-22,28),14,92);return rgb2hex(...hsl2rgb(h,clamp(s+R(-20,15),12,95),ll))});
+ if(m!==4&&m!==null){out.sort((a,b)=>rgb2hsl(...hex2rgb(a))[2]-rgb2hsl(...hex2rgb(b))[2]);if(Math.random()<.5)out.reverse()}
+ pal=pal.length?out.map((c,i)=>locks[i]?pal[i]:c):out;push()}
+function push(){if(hist[0]&&hist[0].join()==pal.join())return;hist.unshift([...pal]);hist=hist.slice(0,24);draw()}
+function draw(){let w=$('#sws');w.innerHTML='';pal.forEach((c,i)=>{let fg=onColor(c),d=document.createElement('div');d.className='sw'+(locks[i]?' locked':'');d.style.background=c;d.style.color=fg;
+ d.innerHTML=`<span class="cp">نسخ</span><div class="hex">${c.toUpperCase()}</div><div class="nm">${name(c)}</div><button class="lk" title="قفل" style="color:${fg}">${locks[i]?'🔒':'🔓'}</button>`;
+ d.onclick=e=>{if(e.target.closest('.lk')){locks[i]^=1;draw();return}copy(c.toUpperCase(),'اتنسخ '+c.toUpperCase())};w.appendChild(d)});
+ let ex=$('#ex');let[a,b,c,d,e]=pal;ex.innerHTML=`<div class="prev" style="background:${a};color:${onColor(a)}"><span>عنوان رئيسي</span><span style="background:${e};color:${onColor(e)};padding:6px 12px;border-radius:99px;font-size:13px;align-self:flex-start">زر</span></div>
+ <div class="prev" style="background:${c};color:${onColor(c)}"><span>كارت</span><div style="height:8px;border-radius:9px;background:${d}"></div></div>
+ <div class="prev" style="background:${e};color:${onColor(e)}"><span style="font-size:22px">Aa</span><span style="font-size:12px;font-weight:400">${contrast(e,onColor(e)).toFixed(1)}:1 تباين</span></div>`;
+ let h=$('#hist');h.innerHTML='';hist.forEach(p=>{let b=document.createElement('button');b.innerHTML=p.map(c=>`<i style="background:${c}"></i>`).join('');b.onclick=()=>{pal=[...p];draw()};h.appendChild(b)});
+ output();location.hash=pal.map(c=>c.slice(1)).join('-')}
+function output(){let p=pal.map(c=>c.toUpperCase()),o;
+ if(fmt=='CSS')o=':root{\n'+p.map((c,i)=>`  --color-${i+1}: ${c};`).join('\n')+'\n}';
+ else if(fmt=='Tailwind')o="colors: {\n"+p.map((c,i)=>`  brand${i+1}: '${c}',`).join('\n')+'\n}';
+ else if(fmt=='JSON')o=JSON.stringify(p);
+ else o=p.map(c=>{let[h,s,l]=rgb2hsl(...hex2rgb(c));return`hsl(${Math.round(h)} ${Math.round(s)}% ${Math.round(l)}%)`}).join('\n');
+ $('#out').textContent=o}
+$('#mode').innerHTML=Object.keys(MODES).map(m=>`<button data-m="${m}" class="${m==mode?'on':''}">${m}</button>`).join('');
+$('#mode').onclick=e=>{let b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$$('#mode button').forEach(x=>x.classList.toggle('on',x==b));gen()};
+$('#fmt').innerHTML=['CSS','Tailwind','JSON','HSL'].map(m=>`<button data-m="${m}" class="${m==fmt?'on':''}">${m}</button>`).join('');
+$('#fmt').onclick=e=>{let b=e.target.closest('button');if(!b)return;fmt=b.dataset.m;$$('#fmt button').forEach(x=>x.classList.toggle('on',x==b));output()};
+$('#gen').onclick=gen;$('#undo').onclick=()=>{if(hist.length>1){hist.shift();pal=[...hist[0]];draw()}else toast('مفيش أقدم')};
+$('#cpo').onclick=()=>copy($('#out').textContent);
+$('#share').onclick=()=>copy(location.href,'لينك اللوحة اتنسخ');
+$('#png').onclick=()=>{let c=document.createElement('canvas');c.width=1500;c.height=500;let x=c.getContext('2d');pal.forEach((p,i)=>{x.fillStyle=p;x.fillRect(i*300,0,300,500);x.fillStyle=onColor(p);x.font='600 28px monospace';x.textAlign='center';x.fillText(p.toUpperCase(),i*300+150,450)});c.toBlob(b=>dl('palette.png',b))};
+addEventListener('keydown',e=>{if(e.code=='Space'&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();gen()}});
+let h=location.hash.slice(1).split('-');if(h.length==5&&h.every(x=>/^[0-9a-f]{6}$/i.test(x))){pal=h.map(x=>'#'+x);hist=[[...pal]];draw()}else gen();
+</script></body></html>
